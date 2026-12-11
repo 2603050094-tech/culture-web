@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VocabExplore – Culture Edition</title>
+<style>
+:root{--terra:#b5532f;--gold:#c9962b;--cream:#fbf3e4;--beige:#f0e0c3;--burg:#6d1f2f;--brown:#6b4a33;--orange:#d9803f;--card:#fffaf0;--ink:#3b2a20}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,"Segoe UI",serif;background:var(--cream);color:var(--ink);line-height:1.5;
+background-image:radial-gradient(circle at 1px 1px,rgba(181,83,47,.08) 1px,transparent 0);background-size:22px 22px}
+header{background:linear-gradient(135deg,var(--burg),var(--terra));color:#fff;text-align:center;padding:14px 10px 0;border-bottom:5px solid var(--gold)}
+header h1{margin:0;font-size:1.5rem}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:10px}
+nav button{background:transparent;border:0;color:#fbe9c8;padding:10px 14px;cursor:pointer;font:inherit;font-size:.95rem;border-radius:10px 10px 0 0}
+nav button.on,nav button:hover{background:var(--cream);color:var(--burg);font-weight:bold}
+main{max-width:1100px;margin:auto;padding:18px 12px 50px}
+section{display:none}section.on{display:block}
+h2{color:var(--burg);border-bottom:3px double var(--gold);padding-bottom:6px}
+.hero{text-align:center;padding:40px 16px;background:linear-gradient(160deg,var(--beige),#f7d9a8);border:3px solid var(--gold);border-radius:20px}
+.hero .big{font-size:3rem;letter-spacing:6px}
+.hero h2{border:0;font-size:2.6rem;margin:6px 0;color:var(--burg)}
+.hero .sub{color:var(--terra);font-size:1.3rem;font-style:italic}
+.hero p{max-width:640px;margin:14px auto}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.tags span{background:var(--burg);color:#fbe9c8;border-radius:20px;padding:4px 12px;font-size:.85rem}
+.btn{background:var(--terra);color:#fff;border:0;border-radius:10px;padding:9px 15px;cursor:pointer;font:inherit;font-size:.9rem}
+.btn:hover{background:var(--burg)}.btn.alt{background:var(--gold);color:var(--ink)}.btn.gray{background:var(--brown)}.btn.red{background:#9b1c1c}
+.box{background:var(--card);border:2px solid var(--beige);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 3px 8px rgba(107,74,51,.12)}
+label{font-weight:bold;display:block;margin:10px 0 4px;color:var(--brown)}
+input[type=text],input[type=date],textarea,select{width:100%;padding:9px;border:2px solid var(--beige);border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:70px;resize:vertical}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.bar input{flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.card{background:var(--card);border:2px solid var(--beige);border-top:6px solid var(--terra);border-radius:14px;padding:14px}
+.card.done{border-top-color:#4b8a3c;background:#f6fbef}
+.card .top{display:flex;justify-content:space-between;align-items:center}
+.emo{font-size:3rem}.w{font-size:1.5rem;color:var(--burg);font-weight:bold}
+.pos{color:var(--orange);font-style:italic}.ipa{color:var(--brown);font-family:"Segoe UI",sans-serif}
+.card p{margin:5px 0;font-size:.93rem}.num{color:var(--gold);font-weight:bold}
+.audio{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.audio .btn{padding:6px 9px;font-size:.78rem}
+.chk{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.88rem;margin-top:6px}.chk label{display:inline;font-weight:normal;margin:0}
+.pbar{background:var(--beige);border-radius:20px;height:26px;overflow:hidden;border:2px solid var(--gold)}
+.pbar div{height:100%;background:linear-gradient(90deg,var(--orange),var(--gold));width:0;transition:width .4s;text-align:center;color:#3b2a20;font-weight:bold;font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:2px solid var(--beige);background:#fff;border-radius:20px;padding:4px 10px;cursor:pointer;font:inherit;font-size:.85rem}
+.chip.m{background:#cfe8c0;border-color:#4b8a3c}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{border:1px solid var(--beige);padding:8px;text-align:left;font-size:.9rem}th{background:var(--burg);color:#fbe9c8}td.c,th.c{text-align:center}
+.tw{overflow-x:auto}
+.entry{border-left:5px solid var(--gold);background:#fff;padding:10px;margin:8px 0;border-radius:8px}
+.msg{color:#2f6b25;font-weight:bold;min-height:1.3em}
+pre{white-space:pre-wrap;font-family:inherit;background:#fff;padding:10px;border-radius:8px;border:1px dashed var(--gold)}
+footer{text-align:center;color:var(--brown);padding:16px;font-size:.85rem}
+@media(max-width:600px){header h1{font-size:1.15rem}nav button{padding:8px 9px;font-size:.8rem}.hero h2{font-size:2rem}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>🏮 VocabExplore – Culture Edition 🎎</h1>
+<nav id="nav"></nav>
+</header>
+<main>
+
+<section id="home" class="on">
+<div class="hero">
+<div class="big">👘 🥁 🏯 🍛 💃</div>
+<h2>VocabExplore</h2>
+<div class="sub">Explore Words, Discover Culture!</div>
+<p>Welcome to your cultural vocabulary adventure! Learn 30 English words related to traditions, customs, festivals, traditional clothing, food, music, dance, arts, and cultural heritage around the world.</p>
+<div class="tags"><span>Vocabulary Building – Final Project</span><span>English – Indonesian</span><span>30 Words</span><span>Junior High School</span></div>
+<button class="btn" onclick="go('vocab')">Start Learning ✨</button>
+</div>
+</section>
+
+<section id="identity">
+<h2>🪪 Student Identity</h2>
+<div class="box">
+<label for="idName">Full Name</label><input type="text" id="idName" data-id="name">
+<label for="idClass">Class / Semester</label><input type="text" id="idClass" data-id="cls">
+<label for="idCourse">Course Name</label><input type="text" id="idCourse" data-id="course">
+<label>Project</label><input type="text" value="VocabExplore – Culture Edition" readonly>
+<p class="msg" id="idMsg"></p>
+</div>
+</section>
+
+<section id="vocab">
+<h2>📚 Vocabulary – Culture</h2>
+<div class="bar">
+<input type="text" id="search" placeholder="Search by English word, Indonesian meaning, or definition...">
+<button class="btn gray" id="clearBtn">Clear</button>
+<button class="btn red" onclick="stopAudio()">⏹ Stop Audio</button>
+</div>
+<p id="count"></p>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="progress">
+<h2>📈 Progress</h2>
+<div class="box">
+<h3 id="pText">0 of 30 words mastered</h3>
+<div class="pbar"><div id="pFill">0%</div></div>
+<p id="pMsg"></p>
+<p><b>Tap a word to mark it as mastered:</b></p>
+<div class="chips" id="chips"></div>
+</div>
+</section>
+
+<section id="journal">
+<h2>📓 Weekly Learning Journal</h2>
+<div class="box">
+<label for="jDate">Date</label><input type="date" id="jDate">
+<label for="jWords">Vocabulary Learned</label><input type="text" id="jWords" placeholder="e.g. culture, batik, festival">
+<label for="jAct">Learning Activities / Usage Context</label><textarea id="jAct"></textarea>
+<label for="jNote">Difficulties / Notes</label><textarea id="jNote"></textarea>
+<p><button class="btn" onclick="addJournal()">Submit Journal Entry</button> <span class="msg" id="jMsg"></span></p>
+</div>
+<div id="jList"></div>
+</section>
+
+<section id="assess">
+<h2>✅ Self-Assessment and Reflection</h2>
+<div class="tw"><table><thead><tr><th>Statement</th><th class="c">Not Yet</th><th class="c">Satisfactory</th><th class="c">Good</th></tr></thead><tbody id="aBody"></tbody></table></div>
+<div class="box">
+<label for="r1">Words I Remember Most Easily and Why</label><textarea id="r1" data-r="r1"></textarea>
+<label for="r2">Difficult Words and My Learning Plan</label><textarea id="r2" data-r="r2"></textarea>
+<label for="r3">What I Want to Improve in the Next Part</label><textarea id="r3" data-r="r3"></textarea>
+</div>
+</section>
+
+<section id="submit">
+<h2>📤 Submit My Logbook</h2>
+<div class="box">
+<p>Your submission includes your student identity, vocabulary practice, learning progress, weekly journal, self-assessment, and reflection.</p>
+<div id="sumPrev"></div>
+<button class="btn" onclick="submitLog()">Submit Logbook</button>
+<p class="msg" id="subMsg"></p>
+</div>
+</section>
+
+<section id="teacher">
+<h2>🧑‍🏫 Teacher Dashboard</h2>
+<div class="bar">
+<button class="btn" onclick="renderTeacher()">🔄 Refresh</button>
+<button class="btn alt" onclick="downloadCSV()">⬇ Download CSV</button>
+<button class="btn red" onclick="delAll()">Delete All Submissions</button>
+</div>
+<div class="tw"><table><thead><tr><th>Student Name</th><th>Class</th><th>Mastered Words</th><th>Submission Date</th><th>Actions</th></tr></thead><tbody id="tBody"></tbody></table></div>
+<div id="detail"></div>
+</section>
+</main>
+<footer>VocabExplore – Culture Edition · Vocabulary Building Final Project · Explore Words, Discover Culture! 🌏</footer>
+
+<script>
+const KEY='vocabexplore_culture_state_v1', SUBKEY='vocabexplore_culture_submissions_v1';
+// word|pos|ipa|Indonesian|definition|example|translation|emoji
+const RAW=[
+"Culture|noun|/ˈkʌltʃər/|budaya|The way of life, beliefs, and customs of a group of people.|Every country has its own culture.|Setiap negara memiliki budayanya sendiri.|🌏",
+"Tradition|noun|/trəˈdɪʃən/|tradisi|A belief or way of doing things that is passed down for many years.|Eating together on holidays is a family tradition.|Makan bersama saat hari libur adalah tradisi keluarga.|👨‍👩‍👧",
+"Custom|noun|/ˈkʌstəm/|adat; kebiasaan|A usual way of behaving in a group or society.|In Indonesia, it is a custom to greet older people politely.|Di Indonesia, adalah kebiasaan menyapa orang yang lebih tua dengan sopan.|🤝",
+"Heritage|noun|/ˈherɪtɪdʒ/|warisan budaya|Valuable things from the past that are kept for future generations.|Borobudur is part of our national heritage.|Borobudur adalah bagian dari warisan nasional kita.|🏛️",
+"Festival|noun|/ˈfestɪvəl/|festival|A special event where people enjoy music, food, and activities.|We watched a colorful festival in the town square.|Kami menonton festival yang penuh warna di alun-alun kota.|🎪",
+"Ceremony|noun|/ˈserəməni/|upacara|A formal event held on a special occasion.|The wedding ceremony started at ten o'clock.|Upacara pernikahan dimulai pukul sepuluh.|🎎",
+"Celebration|noun|/ˌselɪˈbreɪʃən/|perayaan|A happy event to mark a special day.|The celebration for Independence Day was fun.|Perayaan Hari Kemerdekaan sangat menyenangkan.|🎉",
+"Costume|noun|/ˈkɒstjuːm/|pakaian adat; kostum|Clothes worn for a special occasion or to show a culture.|She wore a traditional costume in the parade.|Dia memakai pakaian adat dalam parade.|👘",
+"Traditional|adjective|/trəˈdɪʃənəl/|tradisional|Following customs that have existed for a long time.|My grandmother cooks traditional food.|Nenek saya memasak makanan tradisional.|🏺",
+"Batik|noun|/bəˈtiːk/|batik|Cloth decorated with patterns made using wax and dye, famous in Indonesia.|My teacher wears batik every Friday.|Guru saya memakai batik setiap hari Jumat.|🧵",
+"Kebaya|noun|/kəˈbaɪə/|kebaya|A traditional blouse worn by women in Indonesia and nearby countries.|She wore a pink kebaya to the wedding.|Dia memakai kebaya merah muda ke pernikahan.|👚",
+"Sarong|noun|/səˈrɒŋ/|sarung|A long piece of cloth wrapped around the waist.|He wore a sarong to the mosque.|Dia memakai sarung ke masjid.|🧣",
+"Cuisine|noun|/kwɪˈziːn/|masakan khas|A style of cooking from a country or region.|Indonesian cuisine is known for its spices.|Masakan Indonesia terkenal dengan rempah-rempahnya.|🍛",
+"Dish|noun|/dɪʃ/|hidangan|Food prepared in a particular way as part of a meal.|Rendang is a famous dish from West Sumatra.|Rendang adalah hidangan terkenal dari Sumatra Barat.|🍲",
+"Recipe|noun|/ˈresəpi/|resep|Instructions that tell you how to cook a dish.|My mother shared her recipe for fried rice.|Ibu saya membagikan resep nasi gorengnya.|📖",
+"Delicacy|noun|/ˈdelɪkəsi/|makanan istimewa|A special food that is rare or very tasty.|Dodol is a sweet delicacy during holidays.|Dodol adalah makanan istimewa yang manis saat hari raya.|🍡",
+"Dance|noun / verb|/dɑːns/|tarian; menari|Moving your body to music in a planned way.|The Saman dance is performed by many people together.|Tari Saman ditampilkan oleh banyak orang bersama-sama.|💃",
+"Music|noun|/ˈmjuːzɪk/|musik|Sounds made by voices or instruments in a pleasing way.|Gamelan music sounds calm and beautiful.|Musik gamelan terdengar tenang dan indah.|🎶",
+"Instrument|noun|/ˈɪnstrəmənt/|alat musik|An object used to make music.|The angklung is an instrument made of bamboo.|Angklung adalah alat musik yang terbuat dari bambu.|🥁",
+"Performance|noun|/pərˈfɔːrməns/|pertunjukan|A show in which people entertain an audience.|The dance performance was amazing.|Pertunjukan tari itu luar biasa.|🎭",
+"Handicraft|noun|/ˈhændikræft/|kerajinan tangan|An item made by hand with skill, not by machines.|We bought a wooden handicraft in Bali.|Kami membeli kerajinan tangan dari kayu di Bali.|🧺",
+"Sculpture|noun|/ˈskʌlptʃər/|patung|Art made by carving or shaping stone, wood, or clay.|The stone sculpture shows an ancient hero.|Patung batu itu menggambarkan pahlawan kuno.|🗿",
+"Painting|noun|/ˈpeɪntɪŋ/|lukisan|A picture made with paint.|There is a beautiful painting of rice fields in the museum.|Ada lukisan sawah yang indah di museum.|🖼️",
+"Weaving|noun|/ˈwiːvɪŋ/|tenun; tenunan|Making cloth by crossing threads over and under each other.|Songket weaving takes many days to finish.|Menenun songket membutuhkan banyak hari untuk selesai.|🧶",
+"Architecture|noun|/ˈɑːrkɪtektʃər/|arsitektur|The style and design of buildings.|Traditional architecture often uses wood and bamboo.|Arsitektur tradisional sering menggunakan kayu dan bambu.|🏯",
+"Temple|noun|/ˈtempəl/|candi; kuil|A building used for worship or religious ceremonies.|Prambanan is a famous temple in Java.|Prambanan adalah candi terkenal di Jawa.|⛩️",
+"Village|noun|/ˈvɪlɪdʒ/|desa|A small community in the countryside.|The village holds a festival every year.|Desa itu mengadakan festival setiap tahun.|🏡",
+"Folklore|noun|/ˈfoʊklɔːr/|cerita rakyat; folklor|Traditional stories, beliefs, and sayings of a community.|Malin Kundang is a well-known piece of folklore.|Malin Kundang adalah cerita rakyat yang terkenal.|📜",
+"Identity|noun|/aɪˈdentəti/|identitas|The qualities that make a person or a group who they are.|Language is an important part of cultural identity.|Bahasa adalah bagian penting dari identitas budaya.|🪪",
+"Diversity|noun|/daɪˈvɜːrsəti/|keberagaman|Having many different kinds of people or things together.|Indonesia is famous for its cultural diversity.|Indonesia terkenal karena keberagaman budayanya.|🌈"
+];
+const V=RAW.map(r=>{const a=r.split('|');return{w:a[0],pos:a[1],ipa:a[2],id:a[3],def:a[4],ex:a[5],tr:a[6],em:a[7]}});
+const STATS=[
+"I can pronounce the Culture words correctly.",
+"I understand the meanings of the Culture words.",
+"I can use Culture words in my own sentences.",
+"I can spell the Culture words correctly.",
+"I can talk about traditional clothing and food in English.",
+"I can describe music, dance, and festivals using new words.",
+"I practice the vocabulary regularly.",
+"I can explain cultural diversity using the words I learned."];
+const MSGS=[[0,"Your cultural journey begins now! Tap a word and start exploring. 🌏"],[1,"Great start! Every new word opens a door to a new culture. 🚪"],[34,"Nice work! You are building a strong cultural vocabulary. 🎎"],[67,"Wonderful! You are becoming a true culture explorer. 🏯"],[100,"Amazing! You mastered all 30 words — a real culture ambassador! 🏆"]];
+
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+S=S||{};S.id=S.id||{};S.v=S.v||{};S.j=S.j||[];S.a=S.a||{};S.r=S.r||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+const vs=i=>S.v[i]=S.v[i]||{};
+const mastered=()=>V.filter((_,i)=>vs(i).ms).length;
+
+/* NAV */
+const SECS=[["home","Home"],["identity","Student Identity"],["vocab","Vocabulary"],["progress","Progress"],["journal","Weekly Journal"],["assess","Self-Assessment"],["submit","Submit Logbook"],["teacher","Teacher Dashboard"]];
+$('nav').innerHTML=SECS.map(s=>`<button data-s="${s[0]}">${s[1]}</button>`).join('');
+$('nav').onclick=e=>{if(e.target.dataset.s)go(e.target.dataset.s)};
+function go(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));
+  if(id!=='vocab')stopAudio();
+  if(id==='progress')renderProgress();
+  if(id==='submit')renderPreview();
+  if(id==='teacher')renderTeacher();
+  window.scrollTo(0,0);
+}
+
+/* IDENTITY */
+document.querySelectorAll('[data-id]').forEach(el=>{
+  el.value=S.id[el.dataset.id]||'';
+  el.oninput=()=>{S.id[el.dataset.id]=el.value;save();$('idMsg').textContent='✔ Saved automatically';};
+});
+
+/* AUDIO */
+let voice=null,last='';
+function pickVoice(){const vo=speechSynthesis.getVoices();voice=vo.find(v=>/en[-_]US/i.test(v.lang))||vo.find(v=>/^en/i.test(v.lang))||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(t){
+  if(!('speechSynthesis' in window)){alert('Sorry, your browser does not support audio pronunciation.');return}
+  speechSynthesis.cancel();last=t;
+  const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;if(voice)u.voice=voice;
+  speechSynthesis.speak(u);
+}
+function stopAudio(){if('speechSynthesis' in window)speechSynthesis.cancel()}
+
+/* VOCAB CARDS */
+$('grid').innerHTML=V.map((x,i)=>`
+<div class="card" id="c${i}" data-i="${i}">
+<div class="top"><div><span class="num">#${i+1}</span> <span class="w">${x.w}</span><br><span class="pos">${x.pos}</span> <span class="ipa">${x.ipa}</span></div><div class="emo">${x.em}</div></div>
+<p><b>🇮🇩 Meaning:</b> ${x.id}</p>
+<p><b>📘 Definition:</b> ${x.def}</p>
+<p><b>💬 Example:</b> <i>${x.ex}</i></p>
+<p><b>🔁 Translation:</b> ${x.tr}</p>
+<div class="audio">
+<button class="btn" data-a="word">🔊 Listen</button>
+<button class="btn alt" data-a="ex">🗣 Hear Example</button>
+<button class="btn gray" data-a="re">🔁 Replay</button>
+<button class="btn red" data-a="stop">⏹ Stop</button>
+</div>
+<label>✍ Personal Practice</label>
+<textarea data-f="note" placeholder="Write your own sentence with '${x.w}'..."></textarea>
+<label>📅 Learning Date</label><input type="date" data-f="date">
+<div class="chk">
+<label><input type="checkbox" data-f="rd"> Read Aloud</label>
+<label><input type="checkbox" data-f="wr"> Writing</label>
+<label><input type="checkbox" data-f="us"> Used in a Sentence</label>
+<label><input type="checkbox" data-f="ms"> Mastered</label>
+</div></div>`).join('');
+V.forEach((_,i)=>{
+  const c=$('c'+i),s=vs(i);
+  c.querySelectorAll('[data-f]').forEach(el=>{
+    const f=el.dataset.f;
+    if(el.type==='checkbox')el.checked=!!s[f];else el.value=s[f]||'';
+  });
+  c.classList.toggle('done',!!s.ms);
+});
+$('grid').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const i=+b.closest('.card').dataset.i,a=b.dataset.a;
+  if(a==='word')speak(V[i].w);
+  else if(a==='ex')speak(V[i].ex);
+  else if(a==='re'){if(last)speak(last);else speak(V[i].w)}
+  else stopAudio();
+});
+$('grid').addEventListener('input',e=>{
+  const el=e.target,f=el.dataset.f;if(!f)return;
+  const i=+el.closest('.card').dataset.i,s=vs(i);
+  s[f]=el.type==='checkbox'?el.checked:el.value;
+  const d=el.closest('.card').querySelector('[data-f=date]');
+  if(f!=='date'&&!s.date&&(el.type==='checkbox'?el.checked:el.value)){s.date=today();d.value=s.date}
+  if(f==='ms'){el.closest('.card').classList.toggle('done',el.checked);renderProgress()}
+  save();
+});
+
+/* SEARCH */
+function filter(){
+  const q=$('search').value.trim().toLowerCase();let n=0;
+  V.forEach((x,i)=>{
+    const ok=!q||(x.w+' '+x.id+' '+x.def).toLowerCase().includes(q);
+    $('c'+i).style.display=ok?'':'none';if(ok)n++;
+  });
+  $('count').textContent=`Showing ${n} of ${V.length} words`+(n?'':' — no matching words found.');
+}
+$('search').oninput=filter;
+$('clearBtn').onclick=()=>{$('search').value='';filter();stopAudio()};
+filter();
+
+/* PROGRESS */
+function renderProgress(){
+  const m=mastered(),p=Math.round(m/V.length*100);
+  $('pText').textContent=`${m} of ${V.length} words mastered`;
+  $('pFill').style.width=p+'%';$('pFill').textContent=p+'%';
+  let msg=MSGS[0][1];MSGS.forEach(x=>{if(p>=x[0])msg=x[1]});
+  $('pMsg').textContent=msg;
+  $('chips').innerHTML=V.map((x,i)=>`<button class="chip ${vs(i).ms?'m':''}" data-i="${i}">${vs(i).ms?'✔ ':''}${x.em} ${x.w}</button>`).join('');
+  V.forEach((_,i)=>{const c=$('c'+i);if(c){c.classList.toggle('done',!!vs(i).ms);c.querySelector('[data-f=ms]').checked=!!vs(i).ms}});
+}
+$('chips').onclick=e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  const s=vs(+b.dataset.i);s.ms=!s.ms;if(s.ms&&!s.date)s.date=today();
+  const d=$('c'+b.dataset.i).querySelector('[data-f=date]');d.value=s.date||'';
+  save();renderProgress();
+};
+renderProgress();
+
+/* JOURNAL */
+$('jDate').value=today();
+function renderJournal(){
+  $('jList').innerHTML=S.j.length?S.j.map((e,i)=>`<div class="entry"><b>📅 ${esc(e.date)}</b><br><b>Vocabulary:</b> ${esc(e.words)}<br><b>Activities:</b> ${esc(e.act)}<br><b>Notes:</b> ${esc(e.note)}<br><button class="btn red" data-d="${i}">Delete Journal Entry</button></div>`).join(''):'<p>No journal entries yet.</p>';
+}
+function addJournal(){
+  if(!$('jWords').value.trim()&&!$('jAct').value.trim()){$('jMsg').textContent='Please fill in the vocabulary or activities first.';return}
+  S.j.push({date:$('jDate').value||today(),words:$('jWords').value,act:$('jAct').value,note:$('jNote').value});
+  save();['jWords','jAct','jNote'].forEach(k=>$(k).value='');
+  $('jMsg').textContent='✔ Journal entry saved!';renderJournal();
+}
+$('jList').onclick=e=>{const b=e.target.closest('[data-d]');if(b&&confirm('Delete this journal entry?')){S.j.splice(+b.dataset.d,1);save();renderJournal()}};
+renderJournal();
+
+/* ASSESSMENT */
+const LV=["Not Yet","Satisfactory","Good"];
+$('aBody').innerHTML=STATS.map((t,i)=>`<tr><td>${i+1}. ${t}</td>${LV.map(l=>`<td class="c"><input type="radio" name="a${i}" value="${l}" ${S.a[i]===l?'checked':''} aria-label="${l}"></td>`).join('')}</tr>`).join('');
+$('aBody').onchange=e=>{if(e.target.type==='radio'){S.a[e.target.name.slice(1)]=e.target.value;save()}};
+document.querySelectorAll('[data-r]').forEach(el=>{el.value=S.r[el.dataset.r]||'';el.oninput=()=>{S.r[el.dataset.r]=el.value;save()}});
+
+/* SUBMIT */
+function renderPreview(){
+  const n=V.filter((_,i)=>(vs(i).note||'').trim()).length;
+  $('sumPrev').innerHTML=`<p><b>Student:</b> ${esc(S.id.name||'(not filled)')} · <b>Class:</b> ${esc(S.id.cls||'-')} · <b>Course:</b> ${esc(S.id.course||'-')}</p>
+  <p><b>Mastered:</b> ${mastered()}/30 · <b>Practice sentences:</b> ${n} · <b>Journal entries:</b> ${S.j.length} · <b>Assessment answered:</b> ${Object.keys(S.a).length}/${STATS.length}</p>`;
+}
+function getSubs(){try{return JSON.parse(localStorage.getItem(SUBKEY))||[]}catch(e){return[]}}
+function putSubs(a){try{localStorage.setItem(SUBKEY,JSON.stringify(a))}catch(e){alert('Could not save submission.')}}
+function submitLog(){
+  if(!(S.id.name||'').trim()){$('subMsg').textContent='⚠ Please fill in your Full Name in Student Identity first.';return}
+  const snap=JSON.parse(JSON.stringify(S));
+  const subs=getSubs();
+  subs.push({id:Date.now(),name:S.id.name,cls:S.id.cls||'',course:S.id.course||'',mastered:mastered(),date:new Date().toLocaleString(),data:snap});
+  putSubs(subs);$('subMsg').textContent='✔ Logbook submitted successfully! Thank you.';
+}
+
+/* TEACHER */
+function renderTeacher(){
+  const s=getSubs();
+  $('tBody').innerHTML=s.length?s.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.cls)}</td><td>${x.mastered}/30</td><td>${esc(x.date)}</td><td><button class="btn" data-v="${x.id}">View Details</button> <button class="btn red" data-x="${x.id}">Delete Submission</button></td></tr>`).join(''):'<tr><td colspan="5">No submissions yet.</td></tr>';
+  $('detail').innerHTML='';
+}
+$('tBody').onclick=e=>{
+  const v=e.target.closest('[data-v]'),x=e.target.closest('[data-x]');
+  if(v){
+    const sub=getSubs().find(a=>a.id==v.dataset.v);if(!sub)return;const d=sub.data;
+    let t=`STUDENT IDENTITY\nName: ${sub.name}\nClass: ${sub.cls}\nCourse: ${sub.course}\nProject: VocabExplore – Culture Edition\n\nPROGRESS: ${sub.mastered}/30 words mastered\n\nVOCABULARY PRACTICE\n`;
+    V.forEach((w,i)=>{const s=(d.v||{})[i]||{};if(s.note||s.ms||s.rd||s.wr||s.us)t+=`- ${w.w}: "${s.note||''}" [${s.date||'-'}] ${s.rd?'Read ':''}${s.wr?'Write ':''}${s.us?'Used ':''}${s.ms?'MASTERED':''}\n`});
+    t+='\nWEEKLY JOURNAL\n';(d.j||[]).forEach(j=>t+=`- ${j.date}: ${j.words} | ${j.act} | ${j.note}\n`);
+    t+='\nSELF-ASSESSMENT\n';STATS.forEach((s,i)=>t+=`${i+1}. ${s} → ${(d.a||{})[i]||'-'}\n`);
+    t+=`\nREFLECTION\nWords I remember easily: ${(d.r||{}).r1||''}\nDifficult words & plan: ${(d.r||{}).r2||''}\nImprove next: ${(d.r||{}).r3||''}`;
+    $('detail').innerHTML=`<div class="box"><h3>Details – ${esc(sub.name)}</h3><pre>${esc(t)}</pre></div>`;
+    $('detail').scrollIntoView({behavior:'smooth'});
+  }
+  if(x&&confirm('Delete this submission?')){putSubs(getSubs().filter(a=>a.id!=x.dataset.x));renderTeacher()}
+};
+function delAll(){if(confirm('Delete ALL submissions? This cannot be undone.')){putSubs([]);renderTeacher()}}
+function downloadCSV(){
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const rows=[['Student Name','Class','Course','Mastered Words','Submission Date','Journal Entries','Assessment Answered'].map(q).join(',')];
+  getSubs().forEach(s=>rows.push([s.name,s.cls,s.course,s.mastered+'/30',s.date,(s.data.j||[]).length,Object.keys(s.data.a||{}).length].map(q).join(',')));
+  const b=new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='VocabExplore_Culture_Submissions.csv';
+  document.body.appendChild(a);a.click();a.remove();
+}
+go('home');
+</script>
+</body>
+</html>
